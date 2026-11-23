@@ -32,7 +32,8 @@ Código em branco, `0` ou ausente da tabela = **sem classificação**.
 - **Óbito**: `EVOLUCAO = 2` (óbito pelo agravo notificado) **entre os casos confirmados**. O mesmo
   número aparece no card de óbitos, no desfecho e no numerador da letalidade.
 - **Letalidade**: óbitos entre confirmados ÷ confirmados × 100.
-- **Incidência**: o numerador são os casos **confirmados** (não os prováveis), contados pelo
+- **Incidência**: o numerador são os casos **prováveis** (notificações exceto descartadas, o mesmo
+  "coeficiente de incidência de casos prováveis" dos boletins do Ministério da Saúde), contados pelo
   **município de residência** (`ID_MN_RESI`); o denominador é a população do Censo 2022; o resultado
   é multiplicado por 100 mil. Em períodos com mais de um ano, é a incidência média anual, dividida
   também pelo número de anos do período **em que a doença tem dado**: chikungunya a partir de 2015 e

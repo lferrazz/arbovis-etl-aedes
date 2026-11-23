@@ -39,7 +39,7 @@ export default function ComparacaoMunicipios({ estado, metrica, setMetrica, onLi
       </div>
       <p className="dica">
         O número absoluto esconde o tamanho da cidade. Os casos atendidos contam pela cidade onde o caso
-        foi notificado; a incidência conta os confirmados pela cidade onde a pessoa mora, por 100 mil
+        foi notificado; a incidência conta os casos prováveis pela cidade onde a pessoa mora, por 100 mil
         habitantes ao ano, e mostra o peso real da doença sobre a população. Usa o período selecionado e
         as três doenças, independente da aba escolhida. População do Censo 2022 (IBGE).
       </p>
@@ -52,7 +52,7 @@ export default function ComparacaoMunicipios({ estado, metrica, setMetrica, onLi
               <th>População</th>
               <th>Casos atendidos</th>
               <th>Confirmados atendidos</th>
-              <th>Incidência (conf. por 100 mil hab. ao ano)</th>
+              <th>Incidência (prováveis por 100 mil hab. ao ano)</th>
               <th>% da população com caso provável</th>
               <th>Óbitos entre confirmados</th>
               <th>Óbitos por 100 mil hab. ao ano</th>

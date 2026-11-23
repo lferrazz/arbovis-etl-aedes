@@ -17,7 +17,7 @@ const valorDe = (item, metrica) => (metrica === "incidencia" ? item?.incidencia 
 const intensidade = (v, max) => (max > 1 && v ? Math.log(v + 1) / Math.log(max + 1) : 0);
 
 function textoTooltip(nome, item) {
-  const incid = item?.incidencia != null ? ` · ${nd(item.incidencia)} confirmados por 100 mil hab. ao ano` : "";
+  const incid = item?.incidencia != null ? ` · ${nd(item.incidencia)} casos prováveis por 100 mil hab. ao ano` : "";
   return `<b>${nome}</b> · ${n(item?.casos || 0)} casos prováveis atendidos${incid}`;
 }
 

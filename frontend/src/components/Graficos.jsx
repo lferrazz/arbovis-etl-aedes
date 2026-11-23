@@ -25,11 +25,12 @@ export const AJUDA_ATENDIDOS =
 
 export const POP_MIN_INCIDENCIA = 100_000;
 export const AJUDA_INCIDENCIA =
-  "O numerador são os casos confirmados (não os prováveis), contados pelo município onde a pessoa "
-  + "mora, divididos pela população do Censo 2022 e multiplicados por 100 mil. Em períodos de mais de "
+  "Casos prováveis (todas as notificações, exceto as descartadas), contados pelo município onde a "
+  + "pessoa mora, divididos pela população do Censo 2022 e multiplicados por 100 mil. Em períodos de mais de "
   + "um ano, é a média anual, contando só os anos em que a doença tem dado (chikungunya desde 2015 e "
   + "Zika desde 2016). Só é calculada para municípios com 100 mil habitantes ou mais, porque em "
-  + "cidade pequena poucos casos fazem a taxa disparar.";
+  + "cidade pequena poucos casos fazem a taxa disparar. É o coeficiente de incidência usado pelo "
+  + "Ministério da Saúde.";
 
 export const valorMetrica = (item, metrica) =>
   (metrica === "incidencia" ? taxa(item.incidencia) : n(item.casos));

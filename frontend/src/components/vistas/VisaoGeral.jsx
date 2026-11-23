@@ -38,7 +38,7 @@ export default function VisaoGeral({
           <p className="dica">
             {ufSel ? `Cidades de ${ufSel}` : "Municípios do Brasil"}
             {porIncidencia
-              ? ", em confirmados por 100 mil habitantes ao ano, pela cidade onde a pessoa mora. Só entram municípios com 100 mil habitantes ou mais."
+              ? ", em casos prováveis por 100 mil habitantes ao ano, pela cidade onde a pessoa mora. Só entram municípios com 100 mil habitantes ou mais."
               : ", em casos prováveis contados pela cidade onde foram notificados. Cidades polo atendem moradores de toda a região."}
           </p>
           <ul className="ranking rolavel">

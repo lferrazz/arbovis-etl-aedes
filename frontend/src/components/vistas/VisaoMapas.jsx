@@ -27,7 +27,7 @@ function PanoramaCidade({ panorama }) {
              ajuda={`${AJUDA_ATENDIDOS} Soma as três arboviroses no período selecionado.`} />
         <Kpi rotulo="Incidência (média anual)" valor={semPopulacao ? "sem população" : taxa(p.incidencia)}
              icone="tendencias" cor="#10b981"
-             detalhe={p.incidencia == null && !semPopulacao ? "menos de 100 mil hab." : "confirmados por 100 mil hab."}
+             detalhe={p.incidencia == null && !semPopulacao ? "menos de 100 mil hab." : "prováveis por 100 mil hab."}
              ajuda={AJUDA_INCIDENCIA} />
         <Kpi rotulo="% da população com caso provável"
              valor={p.pct_populacao == null ? "sem população" : `${nd(p.pct_populacao)}%`}
@@ -43,7 +43,7 @@ function PanoramaCidade({ panorama }) {
           <span key={d.chave} className="doenca-chip">
             <i style={{ background: d.cor }} />
             {d.nome}: <b>{n(p.por_doenca[d.chave].casos)}</b>
-            {p.por_doenca[d.chave].incidencia != null && <em>{nd(p.por_doenca[d.chave].incidencia)} conf. por 100 mil ao ano</em>}
+            {p.por_doenca[d.chave].incidencia != null && <em>{nd(p.por_doenca[d.chave].incidencia)} prov. por 100 mil ao ano</em>}
           </span>
         ))}
       </div>
@@ -122,7 +122,7 @@ export default function VisaoMapas({
               <p className="dica">
                 Clique para ver as cidades da região.
                 {porIncidencia
-                  ? " Casos confirmados de moradores por 100 mil habitantes ao ano."
+                  ? " Casos prováveis de moradores por 100 mil habitantes ao ano."
                   : " Casos prováveis atendidos na região."}
               </p>
               <ul className="ranking">
@@ -142,7 +142,7 @@ export default function VisaoMapas({
           </h3>
           <p className="dica">
             {porIncidencia
-              ? "Confirmados por 100 mil habitantes ao ano, pela cidade onde a pessoa mora. Só municípios com 100 mil habitantes ou mais."
+              ? "Casos prováveis por 100 mil habitantes ao ano, pela cidade onde a pessoa mora. Só municípios com 100 mil habitantes ou mais."
               : "Casos prováveis pela cidade onde foram notificados. Clique numa cidade para ver as unidades de saúde."}
           </p>
           {filtros.uf && <input className="busca" placeholder="Buscar cidade…" value={busca} onChange={(e) => setBusca(e.target.value)} />}

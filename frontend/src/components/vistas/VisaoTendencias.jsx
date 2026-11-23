@@ -46,12 +46,12 @@ export default function VisaoTendencias({
           </div>
           <p className="dica">
             {porIncidencia
-              ? "Os 10 estados com mais casos confirmados por 100 mil habitantes ao ano, pelo estado onde a pessoa mora. Compara estados de tamanhos diferentes."
+              ? "Os 10 estados com mais casos prováveis por 100 mil habitantes ao ano, pelo estado onde a pessoa mora. Compara estados de tamanhos diferentes."
               : "Os 10 estados com mais casos prováveis atendidos no período. Estados mais populosos tendem a aparecer no topo."}
           </p>
           <GraficoBarras dados={rankingUf} chaveX="uf" horizontal cor={cor}
                          chaveY={porIncidencia ? "incidencia" : "casos"}
-                         nome={porIncidencia ? "Confirmados por 100 mil hab. ao ano" : "Casos prováveis atendidos"}
+                         nome={porIncidencia ? "Casos prováveis por 100 mil hab. ao ano" : "Casos prováveis atendidos"}
                          formatador={porIncidencia ? (v) => taxa(v) : n} />
         </div>
       </div>

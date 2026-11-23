@@ -180,10 +180,10 @@ def _por_100mil_ano(quantidade, populacao, anos):
     return round(quantidade / populacao * 100_000 / anos, 1) if populacao else None
 
 
-def _incidencia(confirmados, populacao, anos):
+def _incidencia(provaveis, populacao, anos):
     if not populacao or populacao < POP_MIN_INCIDENCIA:
         return None
-    return _por_100mil_ano(confirmados, populacao, anos)
+    return _por_100mil_ano(provaveis, populacao, anos)
 
 
 def _letalidade(obitos, confirmados):
@@ -222,14 +222,14 @@ def _montar_comparacao(cods, linhas, inicio, fim):
             continue
         populacao = municipio["populacao"]
         municipio["letalidade"] = _letalidade(municipio["obitos"], municipio["confirmados"])
-        municipio["incidencia"] = _incidencia(municipio["confirmados_resi"], populacao, anos)
+        municipio["incidencia"] = _incidencia(municipio["provaveis_resi"], populacao, anos)
         municipio["obitos_100mil"] = _por_100mil_ano(municipio["obitos_resi"], populacao, anos)
         municipio["pct_populacao"] = (
             round(municipio["provaveis_resi"] / populacao * 100, 1) if populacao else None
         )
         for nome, dados in municipio["por_doenca"].items():
             dados["incidencia"] = _incidencia(
-                dados["confirmados_resi"], populacao, anos_no_periodo(inicio, fim, nome)
+                dados["provaveis_resi"], populacao, anos_no_periodo(inicio, fim, nome)
             )
         saida.append(municipio)
     return saida
@@ -292,7 +292,7 @@ def comparar_municipios(cods: tuple[int, ...], inicio=None, fim=None):
 
 _SQL_INCIDENCIA = (
     f"IF(populacao >= {POP_MIN_INCIDENCIA}, "
-    "ROUND(SAFE_DIVIDE(confirmados_resi, populacao) * 100000 / @anos, 1), NULL)"
+    "ROUND(SAFE_DIVIDE(provaveis_resi, populacao) * 100000 / @anos, 1), NULL)"
 )
 
 
@@ -314,13 +314,13 @@ def _agregado(colunas, doenca=None, uf=None, inicio=None, fim=None):
             GROUP BY {chave}
         ),
         residentes AS (
-            SELECT {sel_r}, COUNTIF(f.eh_confirmado) AS confirmados_resi
+            SELECT {sel_r}, COUNT(*) AS provaveis_resi
             {BASE_RESIDENCIA} {where_r}
             GROUP BY {chave}
         )
         SELECT *, {_SQL_INCIDENCIA} AS incidencia
         FROM (
-            SELECT a.*, p.populacao, IFNULL(rs.confirmados_resi, 0) AS confirmados_resi
+            SELECT a.*, p.populacao, IFNULL(rs.provaveis_resi, 0) AS provaveis_resi
             FROM atendidos a
             LEFT JOIN pop p USING ({chave})
             LEFT JOIN residentes rs USING ({chave})
@@ -349,7 +349,7 @@ def mapa(doenca=None, uf=None, inicio=None, fim=None, mesorregiao=None, limite=5
             GROUP BY m.cod_ibge
         ),
         residentes AS (
-            SELECT r.cod_ibge, COUNTIF(f.eh_confirmado) AS confirmados_resi
+            SELECT r.cod_ibge, COUNT(*) AS provaveis_resi
             {BASE_RESIDENCIA} {where_r}
             GROUP BY r.cod_ibge
         )
@@ -357,7 +357,7 @@ def mapa(doenca=None, uf=None, inicio=None, fim=None, mesorregiao=None, limite=5
         FROM (
             SELECT mm.cod_ibge, mm.nome_municipio AS municipio, mm.uf, mm.populacao,
                    IFNULL(a.casos, 0) AS casos, IFNULL(a.confirmados, 0) AS confirmados,
-                   IFNULL(a.mortes, 0) AS mortes, IFNULL(rs.confirmados_resi, 0) AS confirmados_resi
+                   IFNULL(a.mortes, 0) AS mortes, IFNULL(rs.provaveis_resi, 0) AS provaveis_resi
             FROM atendidos a
             FULL JOIN residentes rs USING (cod_ibge)
             JOIN {DIM_MUNICIPIO} mm USING (cod_ibge)
