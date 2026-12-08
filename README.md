@@ -1,4 +1,4 @@
-# ArboVis — ETL para Analise de doenças causadas pelo Aedes Egypti
+# ArboVis — ETL para Analise de doenças causadas pelo Aedes aegypti
 
 <p align="center">
   <img src="docs/banner.jpg" alt="ArboVis Dashboard" width="800"/>
@@ -90,8 +90,8 @@ Você vai precisar de Python 3.11+, Node.js 18+ e uma conta no Google Cloud com 
 Clone o repositório e configure o ambiente:
 
 ```bash
-git clone https://github.com/luizferraz/arbovis.git
-cd arbovis
+git clone https://github.com/lferrazz/arbovis-etl-aedes.git
+cd arbovis-etl-aedes
 cp .env.example .env
 ```
 
